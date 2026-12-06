@@ -18,7 +18,7 @@ export const BODY_NAME: Record<Body, string> = {
   mars: 'Mars',
   jupiter: 'Jupiter',
   saturn: 'Saturn',
-  nodes: 'Ascending node',
+  nodes: 'ascending node',
 };
 
 const ENGINE_BODY = {

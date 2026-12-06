@@ -10,13 +10,13 @@ export interface Pose {
 }
 
 export const PRESETS: Record<string, { label: string; pose: Pose }> = {
-  front: { label: 'Front', pose: { target: [0, -18, 30], yaw: 0, pitch: 0, distance: 430 } },
-  back: { label: 'Back', pose: { target: [0, -20, -30], yaw: Math.PI, pitch: 0, distance: 430 } },
+  front: { label: 'front', pose: { target: [0, -18, 30], yaw: 0, pitch: 0, distance: 430 } },
+  back: { label: 'back', pose: { target: [0, -20, -30], yaw: Math.PI, pitch: 0, distance: 430 } },
   three: { label: '¾ view', pose: { target: [0, -15, 0], yaw: 0.75, pitch: 0.38, distance: 460 } },
-  side: { label: 'Side', pose: { target: [0, -15, 0], yaw: Math.PI / 2, pitch: 0.08, distance: 420 } },
-  lunar: { label: 'Lunar anomaly', pose: { target: [0, 6, -24], yaw: Math.PI + 0.3, pitch: 0.2, distance: 120 } },
+  side: { label: 'side', pose: { target: [0, -15, 0], yaw: Math.PI / 2, pitch: 0.08, distance: 420 } },
+  lunar: { label: 'lunar anomaly', pose: { target: [0, 6, -24], yaw: Math.PI + 0.3, pitch: 0.2, distance: 120 } },
   cosmos: { label: 'Cosmos gearing', pose: { target: [0, 0, 18], yaw: 0.35, pitch: 0.3, distance: 190 } },
-  dials: { label: 'Back dials', pose: { target: [0, -20, -40], yaw: Math.PI, pitch: 0.0, distance: 380 } },
+  dials: { label: 'back dials', pose: { target: [0, -20, -40], yaw: Math.PI, pitch: 0.0, distance: 380 } },
 };
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);

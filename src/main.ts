@@ -70,10 +70,10 @@ interface Score {
 const init = async () => {
   if (!navigator.gpu) return fail();
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
-  if (!adapter) return fail('No suitable GPU adapter was found.');
+  if (!adapter) return fail('no suitable GPU adapter was found.');
   const device = await adapter.requestDevice();
   device.lost.then((info) => {
-    if (info.reason !== 'destroyed') fail(`The GPU device was lost: ${info.message}`);
+    if (info.reason !== 'destroyed') fail(`the GPU device was lost: ${info.message}`);
   });
   const renderer = new Renderer(device, $<HTMLCanvasElement>('scene'));
   const app = new App(renderer);
@@ -249,11 +249,11 @@ class App {
       ['Metonic', `month ${met + 1} of 235`, `year ${Math.floor(met / (235 / 19)) + 1} of 19`],
       ['Saros', `month ${Math.floor(d.sarosMonth) + 1} of 223`, g ? `glyph ${g.lunar ? 'Σ' : ''}${g.solar ? 'Η' : ''}` : 'no glyph'],
       ['Exeligmos', `+${d.exeligmosSector * 8} h`, 'on glyph times'],
-      ['Games dial', `year ${Math.floor(d.olympiadYear) + 1}`, GAMES[Math.floor(d.olympiadYear)]],
+      ['games dial', `year ${Math.floor(d.olympiadYear) + 1}`, GAMES[Math.floor(d.olympiadYear)]],
       ['Callippic', `year ${Math.floor(d.callippicYear) + 1} of 76`, `sector ${Math.floor(d.callippicYear / 19) + 1}`],
       ['Olympiad', `${ol.olympiad}, year ${ol.year}`, 'actual'],
-      ['Phase ball', `${r.phase.toFixed(0)}°`, `age ${age.toFixed(1)} days`],
-      ['Dragon Hand', formatLongitude(r.longitude.nodes), 'ascending node'],
+      ['phase ball', `${r.phase.toFixed(0)}°`, `age ${age.toFixed(1)} days`],
+      ['dragon hand', formatLongitude(r.longitude.nodes), 'ascending node'],
     ];
     $('dials').innerHTML = items.map(([k, v, x]) => `<li><span class="k">${k}</span><span class="v">${v}</span><span class="r x">${x}</span></li>`).join('');
     if (this.accuracy) this.drawAccuracy();
@@ -268,21 +268,21 @@ class App {
     const tag = g.status === 'surviving' ? 'surviving' : g.confidence === 'speculative' ? 'speculative' : 'reconstructed';
     const conf = g.status === 'surviving' ? `surviving, Fragment ${g.fragment}` : `reconstructed: ${g.confidence === 'required' ? 'required by a surviving dial' : g.confidence === 'speculative' ? 'speculative' : 'Cosmos model (Freeth et al. 2021)'}`;
     const turns = turnsOf(this.readout.gears, g.id);
-    $('gear-title').textContent = 'Selected gear';
+    $('gear-title').textContent = 'selected gear';
     $('gear-body').innerHTML = `
       <div class="gear-head"><h3>${g.id}</h3><span class="tag ${tag}">${conf}</span></div>
       <p class="gear-role">${g.role}</p>
       <ul class="rows">
-        <li><span class="k">Teeth</span><span class="v">${g.teeth}</span><span class="r x">${formatFactors(BigInt(g.teeth))}${g.contrate ? ', contrate' : ''}</span></li>
-        <li><span class="k">Rate</span><span class="v">${rate.toString()}</span><span class="r x">${period ? `turns/yr, one turn in ${period.toNumber().toFixed(3)} d` : 'fixed'}</span></li>
-        <li><span class="k">Frame</span><span class="v">${g.frame === 'main' ? 'fixed axis' : `carried by ${g.frame}`}</span></li>
-        <li><span class="k">Pitch radius</span><span class="v">${p.pitchR.toFixed(2)} mm</span><span class="r x">${g.measured ? `measured: outer ${g.measured.outerR}, inner ${g.measured.innerR}, ${g.measured.thickness} thick` : 'from module'}</span></li>
-        <li><span class="k">Angle now</span><span class="v">${((((turns % 1) + 1) % 1) * 360).toFixed(1)}°</span><span class="r x">from its epoch setting</span></li>
+        <li><span class="k">teeth</span><span class="v">${g.teeth}</span><span class="r x">${formatFactors(BigInt(g.teeth))}${g.contrate ? ', contrate' : ''}</span></li>
+        <li><span class="k">rate</span><span class="v">${rate.toString()}</span><span class="r x">${period ? `turns/yr, one turn in ${period.toNumber().toFixed(3)} d` : 'fixed'}</span></li>
+        <li><span class="k">frame</span><span class="v">${g.frame === 'main' ? 'fixed axis' : `carried by ${g.frame}`}</span></li>
+        <li><span class="k">pitch radius</span><span class="v">${p.pitchR.toFixed(2)} mm</span><span class="r x">${g.measured ? `measured: outer ${g.measured.outerR}, inner ${g.measured.innerR}, ${g.measured.thickness} thick` : 'from module'}</span></li>
+        <li><span class="k">angle now</span><span class="v">${((((turns % 1) + 1) % 1) * 360).toFixed(1)}°</span><span class="r x">from its epoch setting</span></li>
         ${g.aliases ? `<li><span class="k">Also called</span><span class="v">${g.aliases.join(', ')}</span></li>` : ''}
       </ul>
       <p class="note">${g.evidence}</p>
       ${g.countNote ? `<p class="note">${g.countNote}</p>` : ''}
-      <p class="note">Sources: ${g.source.map((s) => SOURCES[s].short).join('; ')}</p>`;
+      <p class="note">sources: ${g.source.map((s) => SOURCES[s].short).join('; ')}</p>`;
     if (scroll) $('gear-body').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
@@ -294,7 +294,7 @@ class App {
       const days = Q.of(1461, 4).mul(y).div(c);
       return `<tr class="click" data-i="${i}" title="${t.meaning}"><td>${t.name}</td><td>${c} / ${y}</td><td class="dim">${formatFactors(c.n)} / ${formatFactors(y.n)}</td><td>${days.toNumber().toFixed(4)} d</td><td class="path">${t.path}</td></tr>`;
     });
-    $('trains').innerHTML = `<tr><th>Output</th><th>Cycles / years</th><th>Factors</th><th>Period</th><th style="text-align:left">Gear train</th></tr>${rows.join('')}`;
+    $('trains').innerHTML = `<tr><th>output</th><th>cycles / years</th><th>factors</th><th>period</th><th style="text-align:left">gear train</th></tr>${rows.join('')}`;
     $('trains').querySelectorAll('tr.click').forEach((tr) =>
       tr.addEventListener('click', () => {
         const t = TRAINS[+(tr as HTMLElement).dataset.i!];
@@ -328,18 +328,18 @@ class App {
       (c) =>
         `<tr><td>${c.cycle >= 0 ? '+' : '−'}${Math.abs(c.cycle)} <span class="dim">${formatYear(Math.round(jdToYear(c.start)))}</span></td><td>${c.lunar.hits}/${c.lunar.predicted}</td><td>${c.lunar.penumbralOnly}</td><td>${c.lunar.misses}</td><td>${c.solar.hits}/${c.solar.predicted}</td><td>${c.solar.misses}</td></tr>`,
     );
-    $('eclipses').innerHTML = `<tr><th>Saros cycle</th><th>Σ hits</th><th>Σ penumbral</th><th>Umbral missed</th><th>Η hits</th><th>Solar unpredicted</th></tr>${cyc.join('')}`;
+    $('eclipses').innerHTML = `<tr><th>Saros cycle</th><th>Σ hits</th><th>Σ penumbral</th><th>umbral missed</th><th>Η hits</th><th>solar unpredicted</th></tr>${cyc.join('')}`;
     const s = e.summary;
-    $('ecl-note').textContent = `Every real Full and New Moon, read against the glyph in the Saros cell under the mechanism's pointer. Lunar: ${s.lunar.hits} of ${s.lunar.predicted} Σ glyphs fell on an umbral eclipse and ${s.lunar.penumbralOnly} on a penumbral one; ${s.lunar.misses} of ${s.lunar.actual} umbral eclipses were missed, all four or more Saros cycles from the epoch. Solar: ${s.solar.hits} of ${s.solar.predicted} Η glyphs fell on a solar eclipse somewhere on Earth, and ${s.solarVisibleRhodes.predicted} of the ${s.solarVisibleRhodes.actual} visible from Rhodes were predicted.`;
+    $('ecl-note').textContent = `every real Full and New Moon, read against the glyph in the Saros cell under the mechanism's pointer. lunar: ${s.lunar.hits} of ${s.lunar.predicted} Σ glyphs fell on an umbral eclipse and ${s.lunar.penumbralOnly} on a penumbral one; ${s.lunar.misses} of ${s.lunar.actual} umbral eclipses were missed, all four or more Saros cycles from the epoch. solar: ${s.solar.hits} of ${s.solar.predicted} Η glyphs fell on a solar eclipse somewhere on Earth, and ${s.solarVisibleRhodes.predicted} of the ${s.solarVisibleRhodes.actual} visible from Rhodes were predicted.`;
     const mc = a.montecarlo;
     const db = mc.deadBand['0.4'] ?? Object.values(mc.deadBand)[0];
     const mrows = mc.cases.map((c) => {
       const r = mc.results[c.id];
       const ed = mc.edmunds[c.id];
-      return `<tr><td>Case ${c.id} <span class="dim">σ ${c.sigma}, ${c.systematic}°</span></td><td>${r.moon.sigma.median.toFixed(1)}° <span class="dim">${ed.moon[0]}°</span></td><td>${r.metonic.sigma.median.toFixed(2)}° <span class="dim">${ed.metonic[0]}°</span></td><td>${r.saros.sigma.median.toFixed(2)}° <span class="dim">${ed.saros[0]}°</span></td><td>${r.mars.sigma.median.toFixed(2)}°</td></tr>`;
+      return `<tr><td>case ${c.id} <span class="dim">σ ${c.sigma}, ${c.systematic}°</span></td><td>${r.moon.sigma.median.toFixed(1)}° <span class="dim">${ed.moon[0]}°</span></td><td>${r.metonic.sigma.median.toFixed(2)}° <span class="dim">${ed.metonic[0]}°</span></td><td>${r.saros.sigma.median.toFixed(2)}° <span class="dim">${ed.saros[0]}°</span></td><td>${r.mars.sigma.median.toFixed(2)}°</td></tr>`;
     });
-    $('mc').innerHTML = `<tr><th>Tooth errors</th><th>Moon σ <span class="dim">Edmunds</span></th><th>Metonic σ</th><th>Saros σ</th><th>Mars σ</th></tr>${mrows.join('')}`;
-    $('mc-note').textContent = `200 manufactured instances per case of Edmunds' (2011) tooth-placement errors, propagated through the exact kinematics; his own results in grey. Reversing the crank leaves a dead band from backlash: Moon ${db.moon.toFixed(0)}°, Metonic ${db.metonic.toFixed(1)}°, Saros ${db.saros.toFixed(1)}° at a clearance of 40% of the tooth height.`;
+    $('mc').innerHTML = `<tr><th>tooth errors</th><th>Moon σ <span class="dim">Edmunds</span></th><th>Metonic σ</th><th>Saros σ</th><th>Mars σ</th></tr>${mrows.join('')}`;
+    $('mc-note').textContent = `200 manufactured instances per case of Edmunds' (2011) tooth-placement errors, propagated through the exact kinematics; his own results in grey. reversing the crank leaves a dead band from backlash: Moon ${db.moon.toFixed(0)}°, Metonic ${db.metonic.toFixed(1)}°, Saros ${db.saros.toFixed(1)}° at a clearance of 40% of the tooth height.`;
     this.drawAccuracy();
   }
 
@@ -359,7 +359,7 @@ class App {
       marker: jdToYear(this.jd) - 1,
     });
     const s = a.summary[b];
-    $('acc-note').textContent = `${BODY_NAME[b]}: rms ${s.total.rms.toFixed(2)}°, worst ${s.total.maxAbs.toFixed(1)}°. With exact modern periods the same theories give rms ${s.theory.rms.toFixed(2)}°; the period relations add a drift of ${s.driftPerCentury.toFixed(2)}° per century. Pointers set from 19 years around the epoch; the rest is prediction.`;
+    $('acc-note').textContent = `${BODY_NAME[b]}: rms ${s.total.rms.toFixed(2)}°, worst ${s.total.maxAbs.toFixed(1)}°. with exact modern periods the same theories give rms ${s.theory.rms.toFixed(2)}°; the period relations add a drift of ${s.driftPerCentury.toFixed(2)}° per century. pointers set from 19 years around the epoch; the rest is prediction.`;
   }
 
   // ── Inputs ──────────────────────────────────────────────────────────────
@@ -385,11 +385,11 @@ class App {
 
   private buildJumps() {
     const jumps: [string, number][] = [
-      ['Epoch, 205 BC', EPOCH_JD],
-      ['Lunar eclipse, 208 BC', julianToJD({ year: -207, month: 2, day: 16.8 })],
-      ['Solar eclipse, 207 BC', julianToJD({ year: -206, month: 7, day: 17.65 })],
+      ['epoch, 205 BC', EPOCH_JD],
+      ['lunar eclipse, 208 BC', julianToJD({ year: -207, month: 2, day: 16.8 })],
+      ['solar eclipse, 207 BC', julianToJD({ year: -206, month: 7, day: 17.65 })],
       ['Mars retrograde, 101 BC', julianToJD({ year: -100, month: 4, day: 20 })],
-      ['The wreck, c. 60 BC', julianToJD({ year: -59, month: 6, day: 1 })],
+      ['the wreck, c. 60 BC', julianToJD({ year: -59, month: 6, day: 1 })],
     ];
     $('jumps').innerHTML = jumps.map(([label], i) => `<button data-i="${i}">${label}</button>`).join('');
     $('jumps').querySelectorAll('button').forEach((b) =>
@@ -595,7 +595,7 @@ class App {
     $('trains').querySelectorAll('tr').forEach((t) => t.classList.remove('active'));
     if (id) this.showGear(GEAR.get(id)!);
     else {
-      $('gear-body').innerHTML = '<p class="note">Click a gear on the model, or a train below. Take the plates off or explode it to reach the inner ones.</p>';
+      $('gear-body').innerHTML = '<p class="note">click a gear on the model, or a train below. take the plates off or explode it to reach the inner ones.</p>';
     }
   }
 
