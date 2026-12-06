@@ -377,7 +377,7 @@ export class Scene {
       });
     }
     // The crank: axle out of the right side, arm and knob.
-    const axle = this.mesh(merge(translateMesh(rotateMeshY(cylinder(1.3, 0, 30, 16)), 0, 0, 0)));
+    const axle = this.mesh(merge(translateMesh(rotateMeshY(cylinder(1.3, 0, CASE.right + 12 - AXES.a.x, 16)), 0, 0, 0)));
     const armMesh = this.mesh(merge(boxMesh(-1.5, -1.5, 1.5, 22, -1, 1), translateMesh(rotateMeshY(cylinder(2.6, 0, 12, 20)), 0, 22, 0)));
     const zc = PLACEMENT.get('b1')!.z - 1.5;
     this.add({ kind: 'part', mesh: axle, baseColor: STEEL, material: [0.9, 0.35, 0, 0], place: (_r, _v, zs) => chain(translation(AXES.a.x, 0, zs(zc)), rotationX(this.crankAngle)) });
