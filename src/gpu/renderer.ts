@@ -54,7 +54,7 @@ export class Renderer {
   private depth?: GPUTexture;
   private mipPipeline?: GPURenderPipeline;
   private readonly staging = new Float32Array(OBJECT_STRIDE / 4);
-  clearColor: GPUColor = { r: 0.0745, g: 0.0745, b: 0.0745, a: 1 }; // the page background, #131313
+  clearColor: GPUColor = { r: 0, g: 0, b: 0, a: 1 }; // the page background
 
   constructor(device: GPUDevice, canvas: HTMLCanvasElement) {
     this.device = device;

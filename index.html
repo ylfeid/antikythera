@@ -6,21 +6,22 @@
     <title>Antikythera</title>
     <meta name="description" content="An interactive 3D reconstruction of the Antikythera mechanism in WebGPU, with its astronomy checked against a modern ephemeris." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#000000" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <header class="masthead">
       <div class="brand">
+        <a class="home" href="https://ylfeid.xyz/">ylfeid</a>
+        <span class="slash">/</span>
         <h1>Antikythera</h1>
+        <span class="meta">astronomy · 2026</span>
         <!-- forgot the desc here put it later!!!! -->
       </div>
       <nav class="views" id="cams" aria-label="Camera"></nav>
       <div class="transport">
         <button id="btn-back" title="Run backwards (,)">◂◂</button>
-        <button id="btn-play" title="Run forwards (Space)">Play</button>
+        <button id="btn-play" title="Run forwards (Space)">play</button>
         <select id="speed" title="Speed">
           <option value="1">1 day/s</option>
           <option value="7">1 week/s</option>
@@ -28,7 +29,7 @@
           <option value="365.25">1 year/s</option>
           <option value="6585.32">1 Saros/s</option>
         </select>
-        <button id="btn-shot" title="Save a PNG (S)">Screenshot</button>
+        <button id="btn-shot" title="Save a PNG (S)">screenshot</button>
       </div>
     </header>
 
@@ -68,7 +69,7 @@
           </select>
           <input id="in-year" type="number" min="1" max="3000" value="205" aria-label="Year" />
           <select id="in-era" aria-label="Era"><option value="BC" selected>BC</option><option value="AD">AD</option></select>
-          <button id="btn-go" type="submit">Turn to date</button>
+          <button id="btn-go" type="submit">turn to date</button>
         </form>
         <div class="crank-row">
           <canvas class="crank" id="crank" width="184" height="184" title="Drag round to turn the crank"></canvas>
@@ -154,7 +155,7 @@
       <span><kbd>H</kbd> reconstructed parts</span>
       <span><kbd>S</kbd> screenshot</span>
       <span>drag orbit · right-drag pan · wheel zoom</span>
-      <a href="https://github.com/ylfeid/antikythera">Source</a>
+      <a href="https://github.com/ylfeid/antikythera">source ↗</a>
     </footer>
 
     <div class="unsupported" id="unsupported" hidden>

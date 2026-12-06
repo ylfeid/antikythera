@@ -426,7 +426,7 @@ class App {
     const play = (dir: number) => {
       this.anim = null;
       this.playing = this.playing === dir ? 0 : dir;
-      $('btn-play').textContent = this.playing > 0 ? 'Pause' : 'Play';
+      $('btn-play').textContent = this.playing > 0 ? 'pause' : 'play';
     };
     $('btn-play').addEventListener('click', () => play(1));
     $('btn-back').addEventListener('click', () => play(-1));
