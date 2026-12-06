@@ -1,7 +1,3 @@
-/* Antikythera in the ylfeid.xyz design language: black, system type, mono for
-   numbers and metadata, 1px rules instead of cards, text controls that light
-   up on hover. Colour is kept for the data. */
-
 :root {
   --bg: #000;
   --fg: #f2f2f2;
@@ -13,20 +9,17 @@
   --copper: #dc7a3e;
   --blue: #4a9eed;
   --fail: #e5484d;
-  /* Older names still read by the scripts. */
   --text: #f2f2f2;
   --white: #f2f2f2;
   --muted: #9a9a9a;
   --raised: #111;
   --panel: #000;
-  /* Surviving bronze, reconstructed brass, speculative copper. */
   --surviving: #9aa36a;
   --reconstructed: #e0ac55;
   --speculative: #d38e78;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Chart tokens (read by src/ui/charts.ts) */
   --series-1: #e0ac55;
   --series-2: #8c8c8c;
   --surface: #000;
@@ -84,7 +77,6 @@ input {
   color: inherit;
 }
 
-/* Every button is text: muted, white on hover, underlined when it is the choice. */
 button {
   background: none;
   border: 0;
@@ -102,8 +94,6 @@ button:disabled {
   opacity: 0.4;
   cursor: default;
 }
-
-/* ---------------------------------------------------------------- masthead */
 
 .masthead {
   display: flex;
@@ -180,8 +170,6 @@ button:disabled {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-
-/* ------------------------------------------------------------------- stage */
 
 .stage {
   border-top: 1px solid var(--line);
@@ -291,8 +279,6 @@ button:disabled {
   color: var(--fg);
 }
 
-/* -------------------------------------------------------------------- deck */
-
 .deck {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -340,7 +326,6 @@ button:disabled {
   display: none;
 }
 
-/* Label / value rows */
 .rows {
   list-style: none;
   margin: 0;
@@ -412,7 +397,6 @@ button:disabled {
   text-underline-offset: 4px;
 }
 
-/* Thin range sliders */
 input[type='range'] {
   appearance: none;
   flex: 1;
@@ -449,8 +433,6 @@ input[type='range']::-moz-range-thumb {
   border-radius: 50%;
   background: var(--fg);
 }
-
-/* ------------------------------------------------------------ chart, grid */
 
 .chart {
   width: 100%;
@@ -558,8 +540,6 @@ code {
   color: var(--fg);
 }
 
-/* -------------------------------------------------------------- validation */
-
 .intro {
   padding: 18px 0 20px;
   border-top: 1px solid var(--line);
@@ -613,8 +593,6 @@ code {
   white-space: normal;
   color: var(--mute);
 }
-
-/* -------------------------------------------------------------------- keys */
 
 .keys {
   display: flex;
@@ -745,8 +723,6 @@ select {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-
-/* ------------------------------------------------------------- antikythera */
 
 #scene {
   touch-action: none;
